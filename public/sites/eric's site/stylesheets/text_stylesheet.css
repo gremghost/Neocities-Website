@@ -1,0 +1,54 @@
+@font-face {
+    font-family: 'Modern DOS';
+    src: url('/fonts/ModernDOS9x16.woff') format('woff');
+    src: url('/fonts/ModernDOS9x16.woff2') format('woff2');
+}
+
+input {
+    user-select: none;
+    -moz-user-select: none;
+
+    font-family: "Modern DOS";
+    color: white;
+    text-align: left;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none!important;
+}
+
+#text-field {
+    font-family: "Modern DOS";
+    color: white;
+    text-align: left;
+
+    width: 800px;
+    height: 400px;
+
+    margin-top: 100px;
+}
+
+#command-output {
+    font-family: "Modern DOS";
+    color: white;
+    text-align: left;
+
+    margin-top: 300px;
+
+    width: 800px;
+    height: 20px;
+}
+
+#input-field {
+    margin-top: calc(100vh - 1000px);
+    width: 800px;
+    height: 30px;
+
+    background-color: transparent;
+    border: none;
+}
+
+.yellow {
+    color: yellow;
+}
