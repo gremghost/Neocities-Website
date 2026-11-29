@@ -63,12 +63,16 @@ const gameState = {
 }
 
 //ROOM DOCUMENTATION || all fields you can add to a room
-//hasItem: item name (will be replaced with a more robust item system at some point)
-//isLocked: true or false boolean. if a room is locked it cannot be entered. this can be used for both locked areas and inaccessible areas
-//keyUnlock: only use w/ isLocked. if the room is locked and there's an item a player would need to get to unlock said area, enter name there.
-//textField: descriptor text to show on screen when the player has entered the room. (will eventually be modified to be text on first enter and text on subsequent enters)
-//nextMap: the name of the map to be loaded once left this room out of the current map.
-//previousMap: the name of the map loaded before the one the player is currently in.
+    //hasItem: item name (will be replaced with a more robust item system at some point)
+    //isLocked: true or false boolean. if a room is locked it cannot be entered. this can be used for both locked areas and inaccessible areas
+    //keyUnlock: only use w/ isLocked. if the room is locked and there's an item a player would need to get to unlock said area, enter name there.
+    //textField: descriptor text to show on screen when the player has entered the room. (will eventually be modified to be text on first enter and text on subsequent enters)
+    //nextMap: an object for transferring to the next map. | PLEASE NOTE THE FORMATTING: nextMap: {identifier: " ", identifier: " ", etc.}
+        //current identifiers: 
+        //NAME - name of the next map in the game
+        //DIRECTION - direction of the map / the player has to go to enter the transfer room
+        //COORDINATES - x and y of the room you will be transferring to. | NOTE: gets put in as x: 0, y: 0
+    //previousMap: the name of the map loaded before the one the player is currently in.
 
 const initialMaps = {
     void: [
@@ -91,7 +95,7 @@ const initialMaps = {
             {hasItem: "", isLocked: false, keyUnlock: "", textField: "It's still too dark. You hope you're going the right way."},
         ],
         [
-            {hasItem: "", isLocked: false, keyUnlock: "", textField: "It's still too dark, but now the air in front of you is moving incredibly fast. You wonder that means.", nextMap: "barrier"},
+            {hasItem: "", isLocked: false, keyUnlock: "", textField: "It's still too dark, but now the air in front of you is moving incredibly fast. You wonder that means.", nextMap: {name: "barrier", direction: "left", x: 0, y: 0}},
             {hasItem: "", isLocked: false, keyUnlock: "", textField: "It's still too dark. You hope you're going the right way."},
             {hasItem: "", isLocked: false, keyUnlock: "", textField: "It's still too dark. You hope you're going the right way."},
             {hasItem: "", isLocked: false, keyUnlock: "", textField: "It's still too dark. You hope you're going the right way."},
@@ -107,6 +111,8 @@ const initialMaps = {
     ]
 }
 
+const mapNames = ["void", "barrier", "ericHome", "ericLab", "multiHub", "council"]
+
 document.addEventListener("DOMContentLoaded", (event) => {
     mapOnLoad();
 })
@@ -121,42 +127,75 @@ function mapOnLoad() {
     }
 }
 
-function mapLoad() {
-    if(gameState.map.mapName) {
-        if (gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].nextMap) {
-            gameState.map.mapName = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].nextMap;
-            switch (gameState.map.mapName) {
-            case "void":
-                gameState.map.rooms = initialMaps.void;
-            break;
+//the end goal of this function is to transfer to the next map, if all checks have been met / cleared
+function mapLoad(direction) {
+    const moveDelta = {
+        "up": {x: 0, y: 1},
+        "down": {x: 0, y: -1},
+        "left": {x: 1, y: 0},
+        "right": {x: -1, y: 0},
+    }
 
-            case "barrier":
-                gameState.map.rooms = initialMaps.barrier;
-            break;
+    console.log("running mapLoad")
+    //grab the coords of the nearest four rooms in each direction
+    //let URoom = gameState.map.rooms[gameState.player.coords.x][Math.min(gameState.map.rooms.length - 1, gameState.player.coords.y + 1)];
+    //let DRoom = gameState.map.rooms[gameState.player.coords.x][Math.max(0, gameState.player.coords.y - 1)];
+    //let RRoom = gameState.map.rooms[Math.min(gameState.map.rooms[0].length - 1, gameState.player.coords.x + 1)][gameState.player.coords.y];
+    //let LRoom = gameState.map.rooms[Math.max(0, gameState.player.coords.x - 1)][gameState.player.coords.y];
 
-            case "ericHome":
-                gameState.map.rooms = initialMaps.ericHome;
-            break
+    //log the current room using player coords into a variable
+    const currentRoom = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y] 
+    console.log("logged current room variable")
+    console.log(currentRoom)
+
+    //log the previous coords of the player before moving
+    const previousPlayerX = gameState.player.coords.x;
+    const previousPlayerY = gameState.player.coords.y;
+    console.log(previousPlayerX, previousPlayerY)
+    mapMove(direction);
+
+    //okay so now we move while also seeing if it's time for a map transfer
+    function mapMove (direction) {
+        if (direction) {
+            if (gameState.map.rooms[previousPlayerX][previousPlayerY].nextMap && direction == gameState.map.rooms[previousPlayerX][previousPlayerY].nextMap.direction) {
+                mapTransfer();
+            } else {
+                if (gameState.map.rooms[gameState.player.coords.x + moveDelta[direction].x][gameState.player.coords.y + moveDelta[direction].y]) {
+                    gameState.player.coords.x = moveDelta[direction].x;
+                    gameState.player.coords.y = moveDelta[direction].y;
+                } else {
+                    comOutPut.innerHTML = "There is nowhere to go."
+                    inputField.value = "";
+                    return;
+                }
             }
         }
     }
+
+    function mapTransfer() {
+        gameState.map.mapName == gameState.map.rooms[previousPlayerX][previousPlayerY].nextMap.name;
+        gameState.map.rooms = initialMaps.gameState.map.mapName;
+        gameState.player.coords.x == gameState.map.rooms[previousPlayerX][previousPlayerY].nextMap.x;
+        gameState.player.coords.y == gameState.map.rooms[previousPlayerX][previousPlayerY].nextMap.y;
+    }
 }
+
 
 //list of all items in game
 
 //ITEM DOCUMENTATION || all fields an item can hold
-//canBeTaken: true or false boolean. if set to false, item can not be picked up by the player
-//canBeOpened: true or false boolean. if set to false, it cannot be opened.
-//useOnce: true or false boolean. if set to true, the item will disappear after first use
-//lookInvText: descriptor text for items that are in the player's inventory
-//lookOutText: descriptor text for items that are in the world and can be interacted with
-//useText: descriptor text for when an item is used by the player.
+    //canBeTaken: true or false boolean. if set to false, item can not be picked up by the player
+    //canBeOpened: true or false boolean. if set to false, it cannot be opened.
+    //useOnce: true or false boolean. if set to true, the item will disappear after first use
+    //lookInvText: descriptor text for items that are in the player's inventory
+    //lookOutText: descriptor text for items that are in the world and can be interacted with
+    //useText: descriptor text for when an item is used by the player.
 var items = {
         note: {
             canBeTaken: true,
             canBeOpened: false,
             useOnce: false,
-            lookInvText: "It says it was written to Eric by Eric. Who's Eric?",
+            lookInvText: "The note has on it that it was written to Eric by Eric. Who's Eric?",
             lookOutText: "It's got something written on it. Maybe if you picked it up, you could see it better.",
             useText: "The note reads: 'If you forget again how to get home, use this.<br>North, East, East, North, West, North, East, East, South, South, South, East",
         },
@@ -185,15 +224,14 @@ function sliceTime(commands) {
 
 //--COMMANDS--
 //COMMAND DOCUMENTATION
-//to add a command, create a new case statement
-//PLEASE NOTE THAT ALL COMMANDS HAVE TO BE IN " " BECAUSE THEY'RE STRING VALUES. THIS WILL NOT WORK OTHERWISE.
-//then make sure it's set as !!isCommand("command goes here") (not not the result. the function isCommand returns null if result is false and the string if true.)
-//if you want to use different words for one command, same param of !!isCommand() but you'll make it an array.
-//so for example: !!isCommand(["arrayItem1", "arrayItem2"])
-//
-//if you want text on the screen to change, use textField.innerHTML
-//if you want a response from a command, use comOutPut.innerHTML
-//always make sure to put inputField.value = ""; at the end of your case statement, otherwise it won't clear the command line
+    //to add a command, create a new case statement.
+    //PLEASE NOTE THAT ALL COMMANDS HAVE TO BE IN " " BECAUSE THEY'RE STRING VALUES. THIS WILL NOT WORK OTHERWISE.
+    //then make sure it's set as !!isCommand("command goes here") (not not the result. the function isCommand returns null if result is false and the string if true.)
+    //if you want to use different words for one command, same param of !!isCommand() but you'll make it an array.
+        //as an example: !!isCommand(["arrayItem1", "arrayItem2"])
+    //if you want text on the screen to change, use textField.innerHTML
+    //if you want a response from a command, use comOutPut.innerHTML
+    //always make sure to put inputField.value = ""; at the end of your case statement, otherwise it won't clear the command line
 
 //has the user pressed the enter key
 document.body.addEventListener("keydown", (event) => {
@@ -202,57 +240,29 @@ document.body.addEventListener("keydown", (event) => {
             //--MOVEMENT COMMANDS--
             //up
             case !!isCommand(["go up", "go north", "up", "north"]):
-                if (gameState.player.coords.y != gameState.map.rooms.length - 1) {
-                    gameState.player.coords.y += 1;
-                    mapLoad();
-                    textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
-                    inputField.value = "";
-                } else {
-                    console.log("stop up")
-                    comOutPut.innerHTML = "There is nowhere to go."
-                    inputField.value = "";
-                }
+                mapLoad("up");
+                inputField.value = "";
+                textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
             break;
 
             //down
             case !!isCommand(["go down", "go south", "down", "south"]):
-                if (gameState.player.coords.y != 0) {
-                    gameState.player.coords.y -= 1;
-                    mapLoad();
-                    textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
-                    inputField.value = "";
-                } else {
-                    console.log("stop down")
-                    comOutPut.innerHTML = "There is nowhere to go."
-                    inputField.value = "";
-                }
+                mapLoad("down");
+                inputField.value = "";
+                textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
             break;
             //left
-            case !!isCommand(["go left", "go east", "left", "east"]):
-                if (gameState.player.coords.x != gameState.map.rooms.length - 1) {
-                    gameState.player.coords.x += 1;
-                    mapLoad();
-                    textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
-                    inputField.value = "";
-                } else {
-                    console.log("stop left")
-                    comOutPut.innerHTML = "There is nowhere to go."
-                    inputField.value = "";
-                }
+            case !!isCommand(["go left", "go west", "left", "west"]):
+                mapLoad("left");
+                inputField.value = "";
+                textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
             break;
 
             //right
-            case !!isCommand(["go right", "go west", "right", "west"]):
-                if (gameState.player.coords.x != 0) {
-                    gameState.player.coords.x -= 1;
-                    mapLoad();
-                    textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
-                    inputField.value = "";
-                } else {
-                    console.log("stop right")
-                    comOutPut.innerHTML = "There is nowhere to go."
-                    inputField.value = "";
-                }
+            case !!isCommand(["go right", "go east", "right", "east"]):
+                mapLoad("right");
+                inputField.value = "";
+                textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
             break;
 
             //--PLAYER COMMANDS--
