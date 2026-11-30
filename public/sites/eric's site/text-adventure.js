@@ -21,7 +21,7 @@ const exitURL = "/sites/eric's site/eric_homepage.html"
 
 //we need a json file for save / loading so here's where that gets formed
 
-const gameState = {
+var gameState = {
     player: {
         coords: {
             x: 0,
@@ -32,7 +32,6 @@ const gameState = {
     },
     map: {
         mapName: "void",
-        //bug in room system: it apparently IS currently able to somehow go past the room length even though it shouldn't in either pos or neg
         rooms: [
             [
                 {hasItem: "", isLocked: false, keyUnlock: "", textField: ""}, //(0,0)
@@ -157,26 +156,27 @@ function mapLoad(direction) {
     //okay so now we move while also seeing if it's time for a map transfer
     function mapMove (direction) {
         if (direction) {
-            if (gameState.map.rooms[previousPlayerX][previousPlayerY].nextMap && direction == gameState.map.rooms[previousPlayerX][previousPlayerY].nextMap.direction) {
-                mapTransfer();
+            if (gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].nextMap && direction == gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].nextMap.direction) {
+                console.log("running map transfer")
+                gameState.map.mapName = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].nextMap.name;
+                gameState.player.coords = {x: gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].nextMap.x, y: gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].nextMap.y}
+                gameState.map.rooms = initialMaps[gameState.map.mapName];
+                textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
             } else {
-                if (gameState.map.rooms[gameState.player.coords.x + moveDelta[direction].x][gameState.player.coords.y + moveDelta[direction].y]) {
-                    gameState.player.coords.x = moveDelta[direction].x;
-                    gameState.player.coords.y = moveDelta[direction].y;
+                //first check the x coord with moveDelta, then check y in the same way
+                if (gameState.map.rooms[gameState.player.coords.x + moveDelta[direction].x] && gameState.map.rooms[gameState.player.coords.x + moveDelta[direction].x][gameState.player.coords.y + moveDelta[direction].y]) {
+                    //it's all good so we can move
+                    gameState.player.coords.x += moveDelta[direction].x;
+                    gameState.player.coords.y += moveDelta[direction].y;
+                    textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
                 } else {
+                    //it failed
                     comOutPut.innerHTML = "There is nowhere to go."
                     inputField.value = "";
                     return;
                 }
             }
         }
-    }
-
-    function mapTransfer() {
-        gameState.map.mapName == gameState.map.rooms[previousPlayerX][previousPlayerY].nextMap.name;
-        gameState.map.rooms = initialMaps.gameState.map.mapName;
-        gameState.player.coords.x == gameState.map.rooms[previousPlayerX][previousPlayerY].nextMap.x;
-        gameState.player.coords.y == gameState.map.rooms[previousPlayerX][previousPlayerY].nextMap.y;
     }
 }
 
@@ -242,27 +242,23 @@ document.body.addEventListener("keydown", (event) => {
             case !!isCommand(["go up", "go north", "up", "north"]):
                 mapLoad("up");
                 inputField.value = "";
-                textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
             break;
 
             //down
             case !!isCommand(["go down", "go south", "down", "south"]):
                 mapLoad("down");
                 inputField.value = "";
-                textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
             break;
             //left
             case !!isCommand(["go left", "go west", "left", "west"]):
                 mapLoad("left");
                 inputField.value = "";
-                textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
             break;
 
             //right
             case !!isCommand(["go right", "go east", "right", "east"]):
                 mapLoad("right");
                 inputField.value = "";
-                textField.innerHTML = gameState.map.rooms[gameState.player.coords.x][gameState.player.coords.y].textField;
             break;
 
             //--PLAYER COMMANDS--
@@ -366,7 +362,7 @@ document.body.addEventListener("keydown", (event) => {
             break;
 
             case !!isCommand("load"):
-                comOutPut.innerHTML = "dev response | loading will be implemented soon.";
+                load()
                 inputField.value = "";
             break;
 
@@ -417,5 +413,14 @@ function save(obj, filename) {
 };
 
 function load() {
-
+    const picker = document.getElementById("picker");
+    picker.style.display = "block";
+    picker.addEventListener("change", () => {
+        if (picker.isDefaultNamespace.length > 0) {
+            comOutPut.innerHTML = "Loading the game. Do not close out of this window.";
+            picker.files[0].text()
+            .then((result) => gameState = JSON.parse(result))
+            console.log(gameState)
+        }
+    })
 }
