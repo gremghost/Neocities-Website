@@ -6,21 +6,38 @@
 <body style="background-color: black;">
     <center>
     <div id="text-field">
-        You've woken up from a deep sleep. 
-        There's nothing to see around you for what seems like forever, or you 
-        at least assume that's the case. It's too dark. You are standing on 
-        solid ground. Someone left a <span class="yellow">note</span> near where
-        you woke up.
-        <br><br>What do you want to do?
+    </div>
 
-        <div id="command-output"></div>
+    <div id="dialog-select">
+        <div id="npc-dialogue"></div>
+        <div id="dialogue-tree">
+            <div id="option1">
+                <div class="option-text">Option 1</div>
+                <div id="diag-choice1"></div>
+            </div>
+            <div id="option2">
+                <div class="option-text">Option 2</div>
+                <div id="diag-choice2"></div>
+            </div>
+            <div id="option3">
+                <div class="option-text">Option 3</div>
+                <div id="diag-choice3"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="command-output">
+        <div id="command-input"></div>
     </div>
 
     <!--your placement is broken. fix-->
     <input type="text" id="input-field" placeholder="Type here to start. Press Enter to submit." autofocus>
+
+    <div class="picker">
+        <input type="file" accept="application/json" id="picker">
+    </div>
     </center>
     
     <script src="text-adventure.js"></script>
-    <input type="file" accept="application/json" id="picker">
 </body>
 </html>
