@@ -11,8 +11,32 @@
     font-weight: bold;
 }
 
+@font-face {
+    font-family: 'Fixed Sys';
+    src: url('fonts/FSEX300.woff') format('woff');
+    src: url('fonts/FSEX300.woff2') format('woff2');
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: 'Verdana Pro Bold';
+    src: url('fonts/Verdana-Pro-Bold.woff') format('woff');
+    src: url('fonts/Verdana-Pro-Bold.woff2') format('woff2');
+    font-weight: bold;
+}
+
 body {
     height: calc(100vh - 28px);
+}
+
+.noselect {
+  -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+     -khtml-user-select: none; /* Konqueror HTML */
+       -moz-user-select: none; /* Old versions of Firefox */
+        -ms-user-select: none; /* Internet Explorer/Edge */
+            user-select: none; /* Non-prefixed version, currently
+                                  supported by Chrome, Edge, Opera and Firefox */
 }
 
 /*taskbar and associated stuff CSS*/
@@ -93,21 +117,93 @@ body {
 
 .desktop-icon {
     margin-left: 7px;
-    margin-top: 0px;
+    margin-top: 2px;
 
-    width: 61px;
+    width: 69px;
     height: 49px;
-
-    background-color: violet;
 }
 
+/*desktop icon set up*/
+
+#my-computer {
+    background-image: url(/images/blog/icons/mycomp.webp);
+    background-repeat: no-repeat;
+    background-position: center top;
+}
+
+#test {
+    background-image: url(/images/blog/icons/test.webp);
+    background-repeat: no-repeat;
+    background-position: center top;
+}
+
+#mycomp {
+    font-size: 8pt;
+    font-family: "MS Sans Serif";
+    color: white;
+
+    margin-top: 37px;
+    margin-left: 4px;
+}
+
+#my-documents {
+    background-image: url(/images/blog/icons/mydocs.webp);
+    background-repeat: no-repeat;
+    background-position: center top;
+}
+
+.selected {
+    background-blend-mode: overlay;
+    filter: brightness(0) saturate(100%) invert(17%) sepia(86%) saturate(1374%) hue-rotate(223deg) brightness(89%) contrast(85%);
+}
+
+.selected-text {
+    padding-top: 1px;
+    height: 10pt;
+    background-color: #000080;
+    border: 1px dotted #FFFF7F;
+}
+
+#mydocs {
+    font-size: 8pt;
+    font-family: "MS Sans Serif";
+    color: white;
+
+    margin-top: 37px;
+    width: 70px;
+}
+
+
 /*windows*/
+
+.staticwindow {
+    position: absolute;
+    display: block;
+
+    box-shadow: #000000 -1px -1px inset, #DFDFDF 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
+
+    --win-width: 404px;
+    --win-height: 448px;
+    --win-top: 220px;
+    --win-left: 220px;
+
+    --taskbutton-width: 0px;
+    --taskbutton-top: 0px;
+    --taskbutton-left: 0px;
+    
+    width: var(--win-width);
+    height: var(--win-height);
+    top: var(--win-top);
+    left: var(--win-left);
+}
 
 .window {
     position: absolute;
     overflow: auto;
     display: none;
     resize: both;
+
+    box-shadow: #000000 -1px -1px inset, #DFDFDF 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
 
     --resize-width: 1148px;
     --resize-top: 220px;
@@ -141,6 +237,32 @@ body {
     background-color: #C0C0C0;
 }
 
+#propwin {
+    background-color: #C0C0C0;
+}
+
+.active {
+    z-index: 1;
+}
+
+.window.active .title-bar {
+    background-image: linear-gradient(to right, #000080 , #1084D0);
+}
+
+.window.active .title {
+    color: white;
+}
+
+.window:not(.active) .title-bar {
+    background-image: linear-gradient(to right, #808080, #B5B5B5)
+}
+
+.window:not(.active) .title {
+    color: #C0C0C0;
+}
+
+
+
 .title-bar {
     display: flex;
     flex-flow: row nowrap; /* display them horizontally */
@@ -148,11 +270,13 @@ body {
     gap: 4px;
 
     width: calc(100% - 16px);
-    margin: 2px auto;
+    margin-top: 4px;
+    margin-left: 2px;
+    margin-right: 2px;
     padding: 4px;
 
     height: 10px;
-    background-color: #000080;
+    background-image: linear-gradient(to right, #000080 , #1084D0);
 }
 
 .title-bar .title {
@@ -167,6 +291,7 @@ body {
     text-overflow: ellipsis;
     text-wrap: nowrap;
     overflow: hidden;
+    letter-spacing: .8px;
     
     position: inherit;
     top: 3px;
@@ -191,8 +316,18 @@ body {
     margin-top: 2px;
     margin-left: -2px;
     margin-bottom: 3px;
+}
 
-    background-color: yellow;
+#ico1 {
+    background-image: url(/images/blog/icons/title-bar/folder.webp);
+}
+
+#ico2 {
+    background-image: url(/images/blog/icons/title-bar/notepad.webp);
+}
+
+#ico3 {
+    background-image: url(/images/blog/icons/test.webp);
 }
 
 /*title bar animations*/
@@ -204,11 +339,13 @@ body {
     gap: 4px;
 
     width: calc(100% - 16px);
-    margin: 2px auto;
+    margin-top: 4px;
+    margin-left: 2px;
+    margin-right: 2px;
     padding: 4px;
 
     height: 10px;
-    background-color: #000080;
+    background-image: linear-gradient(to right, #000080 , #1084D0);
 }
 
 .max-grow {
@@ -331,6 +468,299 @@ body {
     background-color: yellow;
 }
 
+.settings-bar {
+    width: calc(100% - 8px);
+    height: 92px;
+
+    margin-top: 1px;
+
+    box-shadow: white -1px -1px inset, #808080 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
+}
+
+#you-can-move-this {
+    width: 3px;
+    height: calc(100% - 6px);
+    box-shadow: #808080 -1px -1px inset, white 1px 1px inset;
+
+    margin-top: 3px;
+    margin-bottom: 2px;
+    margin-left: 2px;   
+}
+
+#you-can-move-this2 {
+    width: 3px;
+    height: calc(100% - 5px);
+    box-shadow: #808080 -1px -1px inset, white 1px 1px inset;
+
+    margin-top: 0px;
+    margin-bottom: 2px;
+    margin-left: 2px;   
+}
+
+#you-can-move-this-large {
+    width: 3px;
+    height: calc(100% - 4px);
+    box-shadow: #808080 -1px -1px inset, white 1px 1px inset;
+
+    margin-top: 2px;
+    margin-bottom: 2px;
+    margin-left: 2px;   
+}
+
+.options-bar-folder {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 4px;
+
+    width: calc(100% - 4px);
+    height: 24px;
+
+    border-bottom: #808080 1px solid;
+}
+
+.icon-list {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 4px;
+
+    width: calc(100% - 4px);
+    height: 40px;
+
+    border-top: white 1px solid;
+    border-bottom: #808080 1px solid;
+}
+
+.address-bar-container {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 4px;
+
+    width: calc(100% - 4px);
+    height: 23px;
+
+    border-top: white 1px solid;
+}
+
+#address {
+    font-family: "MS Sans Serif";
+    font-size: 8pt;
+    color: black;
+
+    margin-left: 1px;
+}
+
+.address-bar {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 4px;
+
+    height: 22px;
+    width: calc(100% - 8px);
+
+    margin-top: -1px;
+    margin-right: 4px;
+
+    background-color: white;
+    box-shadow: white -1px -1px inset, #808080 1px 1px inset, #DFDFDF -2px -2px inset, #000000 2px 2px inset;
+}
+
+.address-icon {
+    width: 17px;
+    height: 18px;
+    
+    margin-left: 2px;
+    margin-right: 1px;
+
+    background-color: yellow;
+}
+
+#address-path {
+    font-size: 8pt;
+    color: black;
+    font-family: "MS Sans Serif";
+
+    margin-top: 11px;
+}
+
+.options-bar {
+    display: flex;
+    flex-flow: row nowrap; /* display them horizontally */
+    align-items: center;
+    gap: 4px;
+
+    top: 1.25em;
+    margin-left: 4px;
+    margin-right: 4px;
+
+    width: calc(100% - 8px);
+    height: 20px;
+}
+
+.file-fold {
+    font-family: "MS Sans Serif";
+    font-size: 8pt;
+    color: black;
+
+    margin-top: 1px;
+    margin-left: 8px;
+    margin-right: 15px;
+}
+
+.edit-fold {
+    font-family: "MS Sans Serif";
+    font-size: 8pt;
+    color: black;
+
+    margin-top: 1px;
+    margin-right: 11px;
+}
+
+.help-fold {
+    font-family: "MS Sans Serif";
+    font-size: 8pt;
+    color: black;
+
+    margin-top: 1px;
+}
+
+.file {
+    font-family: "MS Sans Serif";
+    font-size: 8pt;
+    color: black;
+
+    margin-top: -1px;
+    margin-left: 6px;
+    margin-right: 15px;
+}
+
+.edit {
+    font-family: "MS Sans Serif";
+    font-size: 8pt;
+    color: black;
+
+    margin-top: -1px;
+    margin-right: 11px;
+}
+
+.view {
+    font-family: "MS Sans Serif";
+    font-size: 8pt;
+    color: black;
+
+    margin-top: 1px;
+    margin-right: 13px;
+}
+
+.go {
+    font-family: "MS Sans Serif";
+    font-size: 8pt;
+    color: black;
+
+    margin-top: 1px;
+    margin-right: 13.5px;
+}
+
+.favorites {
+    font-family: "MS Sans Serif";
+    font-size: 8pt;
+    color: black;
+
+    margin-top: 1px;
+    margin-right: 13px;
+}
+
+.search {
+    font-family: "MS Sans Serif";
+    font-size: 8pt;
+    color: black;
+
+    margin-top: -1px;
+    margin-right: 11px;
+}
+
+.help {
+    font-family: "MS Sans Serif";
+    font-size: 8pt;
+    color: black;
+
+    margin-top: -1px;
+}
+
+.text-container {
+    display: flex;
+    flex-flow: row nowrap; /* display them horizontally */
+    align-items: center;
+    gap: 4px;
+
+    box-shadow: white -1px -1px inset, #808080 1px 1px inset, #DFDFDF -2px -2px inset, #000000 2px 2px inset;
+
+    margin-left: 4px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+
+    width: calc(100% - 8px);
+    height: calc(100% - 46px);
+
+    background-color: white;
+}
+
+.content-area {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 4px;
+
+    margin-top: 3px;
+
+    width: calc(100% - 8px);
+    height: calc(100% - 142px);
+
+    background-color: white;
+    box-shadow: white -1px -1px inset, #808080 1px 1px inset, #DFDFDF -2px -2px inset, #000000 2px 2px inset;
+}
+
+.properties {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 4px;
+
+    margin-top: 28px;
+
+    width: 384px;
+    height: 360px;
+    box-shadow: black -1px -1px inset, white 1px 1px inset, #808080 -2px -2px inset, #DFDFDF 2px 2px inset;
+}
+
+.left-content {
+    width: 214px;
+}
+
+.folder-icon {
+    margin-top: -2000vh;
+}
+
+.folder-name {
+    font-family: "Verdana Pro Bold";
+    font-size: 16pt;
+
+    margin-left: -43px;
+    margin-top: -250px;
+
+    color: black;
+}
+
+.icon-desc {
+    font-family: Verdana, sans-serif;
+    font-size: 8pt;
+
+    margin-left: 12px;
+}
+
 .minimize-button {
     position: inherit;
     justify-self: right;
@@ -342,7 +772,10 @@ body {
     margin-right: -4px;
     margin-bottom: 2px;
 
-    background-color: red;
+    box-shadow: #000000 -1px -1px inset, white 1px 1px inset, #808080 -2px -2px inset, #DFDFDF 2px 2px inset;
+
+    background-color: #C0C0C0;
+    background-image: url(/images/blog/buttons/min.webp);
 }
 
 .maximize-button {
@@ -355,7 +788,10 @@ body {
     margin-right: -2px;
     margin-bottom: 2px;
 
-    background-color: darkred;
+    box-shadow: #000000 -1px -1px inset, white 1px 1px inset, #808080 -2px -2px inset, #DFDFDF 2px 2px inset;
+
+    background-color: #C0C0C0;
+    background-image: url(/images/blog/buttons/max.webp);
 }
 
 .close-button {
@@ -369,5 +805,104 @@ body {
     margin-right: -2px;
     margin-bottom: 2px;
 
-    background-color: lime;
+    box-shadow: #000000 -1px -1px inset, white 1px 1px inset, #808080 -2px -2px inset, #DFDFDF 2px 2px inset;
+
+    background-color: #C0C0C0;
+    background-image: url(/images/blog/buttons/close.webp);
+}
+
+.ok-button {
+    position: inherit;
+
+    margin-top: 6px;
+    margin-left: 157px;
+
+    width: 75px;
+    height: 23px;
+
+    box-shadow: #000000 -1px -1px inset, #DFDFDF 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
+    background-color: #C0C0C0;
+}
+
+.cancel-button {
+    position: inherit;
+
+    margin-top: 6px;
+    margin-left: 237px;
+
+    width: 75px;
+    height: 23px;
+
+    box-shadow: #000000 -1px -1px inset, #DFDFDF 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
+    background-color: #C0C0C0;
+}
+
+.apply-button {
+    position: inherit;
+
+    margin-top: 6px;
+    margin-left: 318px;
+
+    width: 75px;
+    height: 23px;
+
+    box-shadow: #000000 -1px -1px inset, #DFDFDF 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
+    background-color: #C0C0C0;
+}
+
+.button-text {
+    color: black;
+    font-family: "MS Sans Serif";
+    font-size: 12px;
+
+    margin-top: 5px;
+}
+
+.properties {
+    display: flex;
+    flex-flow: row nowrap;
+}
+
+#propcomp {
+    position: inherit;
+
+    margin-left: 99px;
+    margin-top: -165px;
+    
+    width: 184px;
+    height: 169px;
+    
+    background-color: yellow;
+}
+
+#selection-field {
+    position: inherit;
+    
+    margin-top: 200px;
+    margin-left: 13px;
+    margin-bottom: 13px;
+
+    width: 357px;
+    height: 145px;
+
+    box-shadow: white -1px -1px inset, #808080 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
+}
+
+/*blog-content css*/
+
+#blog-entry1 {
+    position: inherit;
+
+    text-align: left;
+    word-wrap: normal;
+    font-family: "Fixed Sys";
+    font-size: 12pt;
+    color: black;
+
+    height: calc(100% - 3px);
+
+    margin-left: 3px;
+    margin-right: 8px;
+
+    top: 0px
 }

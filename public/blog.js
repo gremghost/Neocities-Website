@@ -1,15 +1,11 @@
 //for page size specifically
-var desktopWidth = window.outerWidth;
-var desktopHeight = window.outerHeight;
+var desktopWidth = window.innerWidth;
+var desktopHeight = window.innerHeight;
 
-function variableInitalize() {
-    desktopWidth = window.outerWidth;
-    desktopHeight = window.outerHeight;
+function variableInitialize() {
+    desktopWidth = window.innerWidth;
+    desktopHeight = window.innerHeight;
 }
-
-
-var manualWidth;
-var manualHeight;
 
 const taskbar = document.getElementById("bar-buttons");
 
@@ -17,48 +13,205 @@ var taskbarButton;
 
 //--OBJECT DEFINITIONS--
 
+//eventually these will prob be dynamically created somehow
+const winElems = [
+    {
+        windowType: "properties",
+        subtype: "display-properties",
+        dataWinID: "propwin",
+        isOpen: false,
+        hasTaskbarButton: false,
+    },
+    {
+        windowType: "folder",
+        subtype: "blog",
+        dataWinID: "folwin",
+        isOpen: false,
+        hasTaskbarButton: false,
+    },
+    {
+        windowType: "window",
+        subtype: "text-document",
+        dataWinID: "win1",
+        hasTaskbarButton: false,
+    },
+];
+
+const desktopIcons = [
+    {
+        type: "my-computer",
+        hasWindow: true,
+    },
+    {
+        type: "my-documents",
+        hasWindow: true,
+    },
+    {
+        type: "internet-explorer",
+        hasWindow: true,
+    },
+    {
+        type: "network-neighborhood",
+        hasWindow: false,
+    },
+    {
+        type: "recycle-bin",
+        hasWindow: true,
+    },
+    {
+        type: "msn",
+        hasWindow: false,
+    },
+    {
+        type: "online-services",
+        hasWindow: false,
+    },
+    {
+        type: "outlook",
+        hasWindow: true,
+    },
+    {
+        type: "internet-connect",
+        hasWindow: false,
+    },
+    {
+        type: "blog-entries",
+        hasWindow: true,
+    }
+]
+
 //--WINDOW FUNCTIONALITY--
 
 //variable defining
 const desktopIcon = document.getElementsByClassName("desktop-icon");
-const windowClass = document.getElementsByClassName("window")
+const minimizeButton =  document.getElementsByClassName("minimize-button");
+const taskClose = document.getElementsByClassName("taskbar-button")
 
-//opening a window from an icon
+//for all icons, add an event listener listening for the user to double click on it
 for (const elem of desktopIcon) {
     elem.addEventListener("dblclick", (event) => {
         openWin(event.target);
     })
+
+    elem.addEventListener("click", (event) => {
+        iconState(event.currentTarget);
+    })
+}
+
+function iconState(elem) {
+    const iconText = document.getElementById(elem.getAttribute("data-text-id"));
+    console.log(iconText)
+    iconText.style.paddingTop = "1px";
+    iconText.style.height = "10pt";
+    iconText.style.backgroundColor = "#000080";
+    iconText.style.border = "1px dotted #FFFF7F";
 }
 
 function openWin(elem) {
     const winOpen = document.getElementById(elem.getAttribute("data-win-id"));
+    //var iconText = document.getElementById(elem.getAttribute("data-text-id"));
     console.log(winOpen)
-    const folderType = document.getElementById(elem.getAttribute("data-folder-type"));
-    //check for folders to determine which type and if it's open or not already
+    //check for window type to determine folder vs window
+    for (const window of winElems) {
+        //console.log(window["dataWinID"])
+        switch (window["windowType"]) {
+        case "window":
+            //iconText.style.paddingTop = "0px";
+            //iconText.style.height = "10pt";
+            //iconText.style.backgroundColor = "";
+            //iconText.style.border = "none";
+            //check if the id matches the id stored in the array
+            if (window["dataWinID"] == elem.getAttribute("data-win-id")) {
+                //console.log("window")
+                //it matches so "create" a new window
+                winOpen.style.display = "block";
+                //check if a taskbar button has been created or not
+                if (window["hasTaskbarButton"] != true) {
+                    //create one, then mark it as existing so we don't create another one
+                    createTaskButton(elem);
+                    window.hasTaskbarButton = true;
+                }
+            }
+        break;
+        
+        case "folder":
+            //iconText = document.getElementById(elem.getAttribute("data-text-id"));
+            //iconText.style.paddingTop = "0px";
+            //iconText.style.height = "10pt";
+            //iconText.style.backgroundColor = "";
+            //iconText.style.border = "none";
 
-    //opening window
-    winOpen.style.display = "block";
+            //check if the id matches the id stored in the array
+            if (window["dataWinID"] == elem.getAttribute("data-win-id")) {
+                //check if the specific folder has already been opened
+                if (window["isOpen"] != true) {
+                    //console.log("folder");
+                    //it matches so "create" a new window
+                    winOpen.style.display = "block";
+                    //unlike regular windows, the same folder cannot be opened more than once in windows 98. so we lock that with this
+                    window.isOpen = true;
+                    //check if a taskbar button has been created or not
+                    if (window["hasTaskbarButton"] != true) {
+                        //create one, then mark it as existing so we don't create another one
+                        createTaskButton(elem);
+                        window.hasTaskbarButton = true;
+                    }
+                }
+            }
+        break;
 
-    //create taskbar button
-    //bugs: 
-    //needs a check to see if one was already created and if so, dont create another one
-    //works individually but not if both are minimized. again. (why does this keep happening.)
-    taskbarButton = document.createElement("div");
-    taskbarButton.className = "taskbar-button"
-    taskbarButton.setAttribute("data-id", elem.dataset.winId);
-    taskbarButton.style.position = "relative";
-    taskbarButton.style.width = "160px";
-    winOpen.style.setProperty("--taskbutton-width", "160px")
-    taskbarButton.style.height = "22px";
-    taskbarButton.style.marginLeft = "3px;"
-    taskbarButton.style.backgroundColor = "yellow";
+        case "properties":
+            //iconText = document.getElementById(elem.getAttribute("data-text-id"));
+            //iconText.style.paddingTop = "0px";
+            //iconText.style.height = "10pt";
+            //iconText.style.backgroundColor = "";
+            //iconText.style.border = "none";
+
+            //check if the id matches the id stored in the array
+            if (window["dataWinID"] == elem.getAttribute("data-win-id")) {
+                //check if the specific folder has already been opened
+                if (window["isOpen"] != true) {
+                    console.log("folder");
+                    //it matches so "create" a new window
+                    winOpen.style.display = "block";
+                    console.log(winOpen)
+                    //unlike regular windows, the same folder cannot be opened more than once in windows 98. so we lock that with this
+                    window.isOpen = true;
+                    //check if a taskbar button has been created or not
+                    if (window["hasTaskbarButton"] != true) {
+                        //create one, then mark it as existing so we don't create another one
+                        createTaskButton(elem);
+                        window.hasTaskbarButton = true;
+                    }
+                }
+            }
+        break;
+        }
+    }
 
     //put it in html inside taskbar
-    taskbar.appendChild(taskbarButton);
-    winOpen.style.setProperty("--taskbutton-top", taskbarButton.getBoundingClientRect().top + "px")
-    winOpen.style.setProperty("--taskbutton-left", taskbarButton.getBoundingClientRect().left + "px")
+    function createTaskButton(elem) {
+        //initial definitions for html
+        taskbarButton = document.createElement("div"); //set specific element to create
+        taskbarButton.className = "taskbar-button" //class name
+        taskbarButton.setAttribute("data-id", elem.dataset.winId); //any data attributes, we add here
 
+        //initial defintions for css
+        taskbarButton.style.position = "relative"; //set the position
+        taskbarButton.style.width = "160px"; //set the width
+        winOpen.style.setProperty("--taskbutton-width", "160px") //width for variable (used for animations)
+        taskbarButton.style.height = "22px"; //set the height
+        taskbarButton.style.marginLeft = "3px;" //set any margins
+        taskbarButton.style.backgroundColor = "yellow"; //for testing purposes, sets bg color
+
+        //add it to the DOM
+        taskbar.appendChild(taskbarButton);
+        winOpen.style.setProperty("--taskbutton-top", taskbarButton.getBoundingClientRect().top + "px") //top / x for variable (used for animations)
+        winOpen.style.setProperty("--taskbutton-left", taskbarButton.getBoundingClientRect().left + "px") //left / y for variable (used for animations)
+    }
 }
+
+
 //--ACTIVE vs INACTIVE STATE
 const actWindow = document.getElementsByClassName("window")
 var previousWin;
@@ -71,9 +224,18 @@ for (const elem of actWindow) {
 
 //bugs:
 function activeElem(elem) {
+    //initial check: is there a window that was active before this was ran?
     if (previousWin) {
+        //set z-index to 0 if new window became active
+        previousWin.classList.remove("active")
         previousWin.style.zIndex = 0;
+        //set z-index to 1 for new window
         elem.style.zIndex = 1;
+
+        //set a class
+        elem.classList.add("active")
+
+        //store it so it can be marked as inactive when needed
         previousWin = elem;
     } else {
         previousWin = elem;
@@ -81,7 +243,6 @@ function activeElem(elem) {
 }
 
 // --WINDOW DRAGGABILITY (courtesy of w3schools as i did not write this code)--
-
 // Make the DIV element draggable:
 dragElement(document.getElementById("folwin"));
 dragElement(document.getElementById("win1"));
@@ -132,8 +293,6 @@ function dragElement(elmnt) {
 
 // --MIN, MAX, CLOSE BUTTON FUNCTIONALITY--
 //minimizing a window function
-const minimizeButton =  document.getElementsByClassName("minimize-button");
-const taskClose = document.getElementsByClassName("taskbar-button")
 
 for (const elem of minimizeButton) {
     elem.addEventListener("click", (event) => {
@@ -220,37 +379,47 @@ for (const elem of maxButton) {
 function maximize(elem) {
     console.log(elem);
 
-    const max = document.getElementById(elem.getAttribute("data-id"));
+    //set up variables for the function
+    const max = document.getElementById(elem.getAttribute("data-id")); //pull the id of the window from the maximize button
     console.log(max)
-    const titleBar = max.querySelector(".title-bar-anim");
+    const titleBar = max.querySelector(".title-bar-anim"); //using that id, pull the ids of this and title anim
     const title = max.querySelector(".title-anim");
 
     if (maxClicked != true) {
-        max.style.setProperty("--win-width", max.style.width || max.style.getPropertyValue("--win-width"))
-        max.style.setProperty("--win-height", max.style.height || max.style.getPropertyValue("--win-height"))
+        max.style.setProperty("--win-width", max.style.width || max.style.getPropertyValue("--win-width")) //set css vars to either what they're already set to or to a manual value if window was human-resized
+        max.style.setProperty("--win-height", max.style.height || max.style.getPropertyValue("--win-height")) 
+        max.style.setProperty("--resize-width", max.style.width || max.style.getPropertyValue("--win-width"))
+        max.style.setProperty("--resize-height", max.style.height || max.style.getPropertyValue("--win-height")) 
+        
+        max.style.removeProperty("width");
+        max.style.removeProperty("height");
 
-        //store previous width and height (note that these are different than the manual resizing info)
+        //store previous width and height (note that these are different than the manual resizing info) ((might be unnecessary))
         previousWidth = max.style.getPropertyValue("--win-width")
-        console.log("previousWidth = ", previousWidth);
+        //console.log("previousWidth = ", previousWidth);
         previousHeight = max.style.getPropertyValue("--win-height");
         console.log("previousHeight = ", previousHeight);
         previousTop = max.style.getPropertyValue("--win-top")
         previousLeft = max.style.getPropertyValue("--win-left")
 
-        //maximize window
-        titleBar.style.display = "flex";
-        titleBar.classList.add("max-grow");
+        //here we maximize the window element
+        titleBar.style.display = "flex"; //these 4 lines are to turn on the elements that get animated
+        titleBar.classList.add("max-grow"); //then add the class to make the animation start
         title.style.display = "flex";
         title.classList.add("max-grow");
 
+        //this only gets applied [effectively] after the animation
         setTimeout(() => {
+            //change the element's width, height, top, and left
             max.style.setProperty("--win-width", "100%");
-            max.style.setProperty("width", "100%");
             max.style.setProperty("--win-height", "calc(100% - 28px)");
-            max.style.setProperty("height", "calc(100% - 28px)");
             max.style.setProperty("--win-top", "0");
             max.style.setProperty("--win-left", "0");
+    
+            //maximized windows cannot be resized, so disable
             max.style.setProperty("resize", "none")
+
+            //turn off the animation
             titleBar.style.display = "none";
             title.style.display = "none";
             titleBar.classList.remove("max-grow");
@@ -259,6 +428,7 @@ function maximize(elem) {
 
         maxClicked = true;
     } else {
+        //add the class for shrinking animation and turn it on
         titleBar.style.display = "flex";
         title.style.display = "flex";
         titleBar.classList.add("max-shrink");
@@ -292,9 +462,33 @@ function close(elem) {
     console.log(elem)
     const close = document.getElementById(elem.getAttribute("data-id"));
 
-    //remove element from html
-    close.style.display = "none";
+    for (const window of winElems) {
+        console.log(window["dataWinID"])
+        switch (window["windowType"]) {
+        case "window":
+            if (window["dataWinID"] == elem.getAttribute("data-id")) {
+                console.log("window")
+                close.style.display = "none";
+                taskClose[0].remove();
+                window.hasTaskbarButton = false;
+            }
+        break;
+        
+        case "folder":
+            if (window["dataWinID"] == elem.getAttribute("data-id")) {
+                if (window["isOpen"] != true) {
+                    break;
+                } else {
+                    console.log("is opened lolz")
+                    close.style.display = "none";
+                    window.isOpen = false;
+                    taskClose[0].remove();
+                    window.hasTaskbarButton = false;
+                }
+            }
+        break;
+        } 
+    }
 
     //references class and deletes the first one in the class, which happens to be the one thats closed out first so it works
-    taskClose[0].remove();
 }

@@ -5,7 +5,7 @@
     <link rel="stylesheet" href="blog_stylesheet.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon/blog.ico"> 
 </head>
-<body onresize="variableInitalize()" style="background-color: #008080; margin: 0; padding: 0;">
+<body onresize="variableInitialize()" style="background-color: #008080; margin: 0; padding: 0;">
     <center>
         <!--taskbar and taskbar buttons-->
         <div class="taskbar" id="taskbar">
@@ -19,11 +19,39 @@
 
         <!--desktop icons-->
         <div class="desktop">
-            <div class="desktop-icon" id="test-icon" data-win-id="folwin"></div>
-            <div class="desktop-icon" id="test-icon2" data-win-id="win1"></div>
+            <!--<div class="desktop-icon" id="test-icon" data-win-id="folwin"></div>
+            <div class="desktop-icon" id="test-icon2" data-win-id="win1"></div>-->
+            <div class="desktop-icon" id="my-computer" data-win-id="folwin" data-text-id="mycomp">
+                <p class="noselect" id="mycomp">My Computer</p>
+            </div>
+            <div class="desktop-icon" id="my-documents" data-win-id="win1" data-text-id="mydocs">
+                <p class="noselect" id="mydocs">My Documents</p>
+            </div>
+            <div class="desktop-icon" id="internet-explorer" data-win-id="folwin"></div>
+            <div class="desktop-icon" id="network-neighborhood" data-win-id=""></div>
+            <div class="desktop-icon" id="recycle-bin" data-win-id=""></div>
+            <div class="desktop-icon" id="msn" data-win-id=""></div>
+            <div class="desktop-icon" id="online-services" data-win-id=""></div>
+            <div class="desktop-icon" id="outlook-express" data-win-id=""></div>
+            <div class="desktop-icon" id="internet-connect" data-win-id=""></div>
+            <div class="desktop-icon" id="blog-entries" data-win-id=""></div>
+
+            <div class="desktop-icon" id="test" data-win-id="propwin" data-text-id="propwin">
+                <p class="noselect" id="propwin">Test App</p>
+            </div>
         </div>
 
-        <div class="window" id="folwin" data-id="min1" data-icon-id="test-icon" data-folder-id="blog">
+        <!--
+        for a new window:
+        the class is always window. this gives it the default properties for all windows
+        
+        the id is based on if it's a special window, folder window, or a normal application.
+        if it's a special window, it'll be id="[NAME]win." folders are very similar but it's id="folwin[NUMBER]"
+        
+        data-id is for the title bar buttons. SHOULD ALWAYS MATCH minimize-button!
+        for minimize, maximize, and close, the data-id SHOULD ALWAYS MATCH window
+        -->
+        <div class="window" id="folwin" data-id="min1" data-icon-id="my-computer" data-folder-id="blog">
             <div class="title-bar-anim">
                 <div class="icon-anim"></div>
                 <div class="title-anim">Test Title</div>
@@ -32,24 +60,152 @@
             <div class="title-bar" id="folwinheader">
                 <div class="icon" id="ico1" data-id="folwin"></div>
                 <div class="title" id="foltitle">Test Title</div>
-                <div class="minimize-button" id="min1" data-id="folwin"></div>
-                <div class="maximize-button" id="max1" data-id="folwin"></div>
-                <div class="close-button" id="close1" data-id="folwin"></div>
+                <div class="minimize-button" id="min1" data-id="folwin">
+                </div>
+                <div class="maximize-button" id="max1" data-id="folwin">
+                </div>
+                <div class="close-button" id="close1" data-id="folwin">
+                </div>
+            </div>
+
+            <div class="settings-bar">
+                <div class="options-bar-folder">
+                    <div id="you-can-move-this"></div>
+                    <div class="file-fold"><u>F</u>ile</div>
+                    <div class="edit-fold"><u>E</u>dit</div>
+                    <div class="view"><u>V</u>iew</div>
+                    <div class="go"><u>G</u>o</div>
+                    <div class="favorites">F<u>a</u>vorites</div>
+                    <div class="help-fold"><u>H</u>elp</div>
+                </div>
+                <div class="icon-list">
+                    <div id="you-can-move-this-large"></div>
+                </div>
+                <div class="address-bar-container">
+                    <div id="you-can-move-this2"></div>
+                    <p id="address">A<u>d</u>dress</p>
+                    <div class="address-bar">
+                        <div class="address-icon"></div>
+                        <p id="address-path">C:\WINDOWS\Desktop\Test Folder</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="left-content">
+                    <img class="folder-icon" src="/images/blog/icons/mycomp.webp">
+                    <p class="folder-name">Test Folder</p>
+                    <p class="icon-desc">Select an item to view its description.</p>
+                </div>
             </div>
         </div>
 
         <div class="window" id="win1" data-id="min2">
             <div class="title-bar-anim">
                 <div class="icon-anim"></div>
-                <div class="title-anim">Test Title</div>
+                <div class="title-anim">10-05-26 - Notepad</div>
             </div>
 
             <div class="title-bar" id="win1header">
                 <div class="icon" id="ico2" data-id="win"></div>
-                <div class="title" id="win1title">Test Title</div>
-                <div class="minimize-button" id="min2" data-id="win1"></div>
-                <div class="maximize-button" id="max2" data-id="win1"></div>
-                <div class="close-button" id="close2" data-id="win1"></div>
+                <div class="title" id="win1title">10-05-26 - Notepad</div>
+                <div class="minimize-button" id="min2" data-id="win1">
+                </div>
+                <div class="maximize-button" id="max2" data-id="win1">
+                </div>
+                <div class="close-button" id="close2" data-id="win1">
+                </div>
+            </div>
+
+            <div class="options-bar">
+                <div class="file"><u>F</u>ile</div>
+                <div class="edit"><u>E</u>dit</div>
+                <div class="search"><u>S</u>earch</div>
+                <div class="help"><u>H</u>elp</div>
+            </div>
+
+            <div class="text-container">
+                <p id="blog-entry1">
+                    10/5/26<br>
+                    <br>
+                    temp blog page because i want to be able to document what i'm doing without needing the final page to be finished first.
+                    cause let's be real, i don't know if or when that'll happen. i'm not the most skilled at JS coding and it's a side heavily based
+                    around the usage of JS. either way.
+                    
+                    the site itself is finally coming together. when i started using neocities years ago, i was honestly a giant prick about it in
+                    regards to how my site needed to look (which ... ???) and towards mobile users. i am genuinely sorry to everyone for
+                    that. to the point i've spent more time than i'll admit in the last year or so trying to understand how to do some kind of
+                    mobile formatting so my site can actually work for everyone. i mean, it didn't even work on monitors lower than 1080p.
+                    that's a separate issue i also needed to fix. and i really want to make it clear that my goal was always to add proper 
+                    formatting for mobile devices. as much as i can anyways. it's a 90s styled site and i lowkey don't know exactly how much
+                    i can do without outright changing a lot of things. but what i can do, i'm going to do. anyways. we're getting somewhere.
+                    
+                    for starters, the version number and lettering at the bottom of index.html is both representative of the total progress of the
+                    site and also where i'm at in regards to moving to the next number.
+                    
+                    <u>we're currently on 0.4b.</u>
+                    
+                    0.4 itself is the start of the
+                    needed update to get all sites that exist on the page to work on most resolutions outside of 1080p.
+                    obviously they'll work on 1080p because that's my default resolution but every site i've worked on since updating to 0.4
+                    no longer falls apart as soon as it gets changed from 1080p to any other resolution. it's the start. i've also seen how the sites 
+                    i have made work on mobile and it's better than it's ever been before. and that's awesome. gen awesome sauce. 
+                    this is also a code reset for all sites. i'm making sure to add comments this time around, clean up all css stylesheets,
+                    and delete anything that's been sitting unused as a lot of it is leftovers from a past version of the site anyways.
+                    
+                    <u>the current list of sites that i've touched since moving to 0.4 for anyone who reads this:</u>
+                    - index.html
+                    - fish.html
+                    - blog.html (very unfinished and not accessible currently by default)
+                    
+                    i actually redid the entirety of index.html again to help with this as well as detaching multiple sites from the index stylesheet.
+                    do i honestly <i>need a stylesheet for each individual page?</i> no. not really tbh. but it helps me a lot. the sites that used to be
+                    attached at the hip to that specific stylesheet made it a pain because i already didn't have it organized and easy enough to
+                    follow for myself (and for those who want to look at how i've done this, i suppose.) and adding other pages on top of that
+                    made it way harder and more frustrating that it had any right to be. 
+                    
+                    the "b" of the version number is what update it's on effectively. 0.4 proper was just index.html and the respective stylesheet.
+                    0.4b is almost every stylesheet being properly named, fish.html / stylesheet rework, the <i>start</i> of the blog rework, and cleaning
+                    up the files that the website sends to neocities. 0.4c will be the start of fixing up all the current eric sites and reworking the
+                    homepage. i'm not necessarily there yet though. it's chill though. we'll get there.
+                    
+                    that's all i have to say for now. i want to again apologize to a lot of folks on neocities for the fact that i was really dickish and
+                    rude about the way i initially approached all of this. genuinely.
+                    
+                    thanks for reading /srs. here's the github link for those that want to view the repository. all my commit notes since coming
+                    back to this have been really useful actually. i've made sure to try and include important info about what each one is doing
+                    for at least the major commits. every time i send one out though, i end up fucking it up and having to re-commit just to fix
+                    what i missed on the major one. so useful but not useful. lolz.    
+
+                    <a href="https://github.com/gremghost/Neocities-Website">https://github.com/gremghost/Neocities-Website</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="staticwindow" data-icon-id="test" id="propwin">
+            <div class="title-bar" id="win2header">
+                <div class="title" id="win2title">Display Properties</div>
+                <div class="close-button" id="close3" data-id="win2">
+                </div>
+            </div>
+
+            <div class="properties">
+                <img id="propcomp" src="images/blog/computer.webp">
+
+                <div id="selection-field">
+                    <p>Wallpaper</p>
+                </div>
+            </div>
+
+            <div class="ok-button">
+                <p class="button-text">OK</p>
+            </div>
+            <div class="cancel-button">
+                <p class="button-text">Cancel</p>
+            </div>
+            <div class="apply-button">
+                <p class="button-text"><u>A</u>pply</p>
+            </div>
         </div>
     </center>
 
