@@ -493,3 +493,15 @@ function close(elem) {
 
     //references class and deletes the first one in the class, which happens to be the one thats closed out first so it works
 }
+
+//for wallpaper changing
+//this is gonna be hacky as fuck
+
+function wallpaperChange(wallpaperName) {
+    document.body.style.backgroundImage = "url(/images/blog/wallpapers/" + wallpaperName + ".webp)";
+    console.log(document.body.style.backgroundImage)
+
+    if (wallpaperName == "none") {
+        document.body.style.backgroundColor = "#008080"
+    }
+}

@@ -178,7 +178,7 @@ body {
 
 .staticwindow {
     position: absolute;
-    display: none;
+    display: block;
 
     box-shadow: #000000 -1px -1px inset, #DFDFDF 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
 
@@ -235,6 +235,16 @@ body {
 
 #win1 {
     background-color: #C0C0C0;
+}
+
+#properties {
+    font-size: 8pt;
+    font-family: "MS Sans Serif";
+    color: white;
+
+    margin-top: 37px;
+    width: 70px;
+
 }
 
 #propwin {
@@ -812,6 +822,7 @@ body {
 }
 
 .ok-button {
+    cursor: default;
     position: inherit;
 
     margin-top: 6px;
@@ -825,6 +836,7 @@ body {
 }
 
 .cancel-button {
+    cursor: default;
     position: inherit;
 
     margin-top: 6px;
@@ -838,6 +850,7 @@ body {
 }
 
 .apply-button {
+    cursor: default;
     position: inherit;
 
     margin-top: 6px;
@@ -909,6 +922,120 @@ body {
     margin-left: -130px;
 }
 
+#wallpaper-select {
+    position: inherit;
+    box-shadow: white -1px -1px inset, #808080 1px 1px inset, #DFDFDF -2px -2px inset, black 2px 2px inset;
+
+    margin-top: -6px;
+    margin-left: -92px;
+
+    padding: 2px;
+
+    display: flex;
+    flex-flow: column nowrap;
+
+    width: 249px;
+    height: 96px;
+
+    background-color: white;
+}
+
+#browse-button {
+    cursor: default;
+    position: inherit;
+
+    margin-top: -121px;
+    margin-left: 292px;
+
+    width: 75px;
+    height: 23px;
+
+    box-shadow: #000000 -1px -1px inset, #DFDFDF 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
+    background-color: #C0C0C0;
+}
+
+#pattern-button {
+    cursor: default;
+    position: inherit;
+
+    margin-top: -92px;
+    margin-left: 292px;
+
+    width: 75px;
+    height: 23px;
+
+    box-shadow: #000000 -1px -1px inset, #DFDFDF 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
+    background-color: #C0C0C0;
+}
+
+#display {
+    position: inherit;
+
+    margin-top: -61px;
+    margin-left: 292px;
+
+    font-family: "MS Sans Serif";
+    font-size: 12px;
+}
+
+#dropdown {
+    position: inherit;
+
+    box-shadow: white -1px -1px inset, #808080 1px 1px inset, #DFDFDF -2px -2px inset, black 2px 2px inset;
+
+    width: 75px;
+    height: 21px;
+
+    margin-top: -45px;
+    margin-left: 292px;
+
+    background-color: #C0C0C0;
+}
+
+.text {
+    font-family: "MS Sans Serif";
+    font-size: 12px;   
+}
+
+#none {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 4px;
+
+    width: 60px;
+    height: 16px;
+
+    margin-top: 3px;
+    margin-left: 5px;
+}
+
+.firstboot {
+    cursor: default;
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 4px;
+
+    width: 249px;
+    height: 16px;
+
+    margin-top: 3px;
+    margin-left: 5px;
+    margin-bottom: -2px;
+}
+
+#none-text {
+    cursor: default;
+    margin-top: 2px;
+
+    display: inline-block;
+}
+
+#wall-text {
+    cursor: default;
+    margin-top: 2px;
+
+    display: inline-block;
+}
 /*blog-content css*/
 
 #blog-entry1 {
