@@ -211,6 +211,94 @@ function openWin(elem) {
     }
 }
 
+//for wallpaper changing
+//this is gonna be hacky as fuck
+
+function wallpaperChange(wallpaperName) {
+    var center = true;
+    var tile = false;
+    var stretch = false;
+
+    if (wallpaperName == "none") {
+        document.getElementById("preview").style.backgroundColor = "#008080"
+    }
+
+    document.getElementById("preview").style.backgroundImage = "url(/images/blog/wallpapers/" + wallpaperName + ".webp)";
+    var newWallpaper = "url(/images/blog/wallpapers/" + wallpaperName + ".webp)";
+
+    const test = document.getElementById("wallSelect");
+    var applyToDesktop = false;
+
+    test.addEventListener("change", handleSelectChange);
+
+    function handleSelectChange(event) {
+        const currentValue = event.target.value;
+        const preview = document.getElementById("preview");
+
+        switch (currentValue) {
+            case "Center":
+                preview.style.backgroundPosition = "center center";
+                preview.style.removeProperty('background-repeat');
+                preview.style.removeProperty('background-size')
+
+                center = true;
+                tile = false;
+                stretch = false;
+            break
+            case "Tile":
+                preview.style.removeProperty('background-position')
+                preview.style.removeProperty('background-size')
+                preview.style.backgroundRepeat = "repeat"
+
+                center = false;
+                tile = true;
+                stretch = false;
+            break
+            case "Stretch":
+                preview.style.removeProperty('background-position')
+                preview.style.backgroundSize = "100% 100%"
+                preview.style.backgroundRepeat = "none"
+
+                center = false;
+                tile = false;
+                stretch = true;
+            break
+        }
+    }
+
+
+    document.getElementsByClassName("ok-button")[0].addEventListener("click", () => {
+        applyToDesktop = true;
+        document.body.style.backgroundImage = newWallpaper;
+        
+        if (center == true) {
+            document.body.style.backgroundPosition = "center center";
+            document.body.style.removeProperty('background-repeat');
+            document.body.style.removeProperty('background-size')
+            console.log("center = true");
+        }
+
+        if (tile == true) {
+            document.body.style.removeProperty('background-position')
+            document.body.style.removeProperty('background-size')
+            document.body.style.backgroundRepeat = "repeat"
+            console.log("tile = true");
+        }
+
+        if (stretch = true) {
+            document.body.style.removeProperty('background-position')
+            document.body.style.backgroundSize = "100% 100%"
+            document.body.style.backgroundRepeat = "none"
+            console.log("stretch = true");
+        }
+
+        close(document.getElementById("propwin"));
+    })
+
+    document.getElementsByClassName("apply-button")[0].addEventListener("click", () => {
+        document.body.style.backgroundImage = newWallpaper;
+    })  
+}
 
 //--ACTIVE vs INACTIVE STATE
 const actWindow = document.getElementsByClassName("window")
@@ -488,20 +576,22 @@ function close(elem) {
                 }
             }
         break;
+
+        case "properties":
+            if (window["dataWinID"] == elem.getAttribute("data-id")) {
+                if (window["isOpen"] != true) {
+                    break;
+                } else {
+                    console.log("is opened lolz")
+                    close.style.display = "none";
+                    window.isOpen = false;
+                    taskClose[0].remove();
+                    window.hasTaskbarButton = false;
+                }
+            }
+        break;
         } 
     }
 
     //references class and deletes the first one in the class, which happens to be the one thats closed out first so it works
-}
-
-//for wallpaper changing
-//this is gonna be hacky as fuck
-
-function wallpaperChange(wallpaperName) {
-    document.body.style.backgroundImage = "url(/images/blog/wallpapers/" + wallpaperName + ".webp)";
-    console.log(document.body.style.backgroundImage)
-
-    if (wallpaperName == "none") {
-        document.body.style.backgroundColor = "#008080"
-    }
 }

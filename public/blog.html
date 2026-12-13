@@ -182,7 +182,7 @@
             </div>
         </div>
 
-        <div class="staticwindow" data-icon-id="test" id="propwin">
+        <div class="staticwindow" data-id="propwin" data-icon-id="test" id="propwin">
             <div class="title-bar" id="propwinheader">
                 <div class="title" id="propwintitle">Display Properties</div>
                 <div class="close-button" id="close3" data-id="propwin">
@@ -191,150 +191,153 @@
 
             <div class="properties">
                 <img id="propcomp" src="images/blog/computer.webp">
+                <div id="preview"></div>
 
                 <div id="selection-field">
                     <p id="wallpaper">Wallpaper</p>
                     <p id="select"><u>S</u>elect an HTML Document or a picture:</p>
                     <div id="wallpaper-select" style="overflow-y: scroll; overflow-x: hidden;">
-                        <div id="none">
-                            <img id="none-icon" src="/images/blog/icons/display-properties/none.webp">
-                            <div class="text" id="none-text" onclick="wallpaperChange('none')">(None)</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('1stboot')">1stboot</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Black_Thatch')">Black Thatch</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Blue_Rivets')">Blue Rivets</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Bubbles')">Bubbles</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Carved_Stone')">Carved Stone</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Circles')">Circles</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Clouds')">Clouds</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Dangerous_Creatures')">Dangerous Creatures</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Forest')">Forest</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Gold_Weave')">Gold Weave</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Houndstooth')">Houndstooth</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Inside_your_Computer')">Inside your Computer</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text" onclick="wallpaperChange('Jungle')">Jungle</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Leonardo da Vinci</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Metal Links</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">More Windows</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Mystery</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Nature</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Pinstripe</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Red Blocks</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Sandstone</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Science</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Space</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Sports</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Stitches</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Straw Mat</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">The 60's USA</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">The Golden Era</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Tiles</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Travel</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Triangles</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Underwater</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Waves</div>
-                        </div>
-                        <div class="firstboot">
-                            <img class="bmp-icon" src="/images/blog/icons/display-properties/bmp.webp">
-                            <div class="text" id="wall-text">Windows 95</div>
+                        <div id="container">
+                            <div id="none">
+                                <img id="none-icon noselect" src="/images/blog/icons/display-properties/none.webp" draggable="false">
+                                <div class="text noselect" id="none-text" onclick="wallpaperChange('none')">(None)</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('1stboot')">1stboot</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Black_Thatch')">Black Thatch</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Blue_Rivets')">Blue Rivets</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Bubbles')">Bubbles</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Carved_Stone')">Carved Stone</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Circles')">Circles</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Clouds')">Clouds</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Dangerous_Creatures')">Dangerous Creatures</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Forest')">Forest</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Gold_Weave')">Gold Weave</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Houndstooth')">Houndstooth</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Inside_your_Computer')">Inside your Computer</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Jungle')">Jungle</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Leonardo_da_Vinci')">Leonardo da Vinci</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Metal_Links')">Metal Links</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('More_Windows')">More Windows</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Mystery')">Mystery</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Nature')">Nature</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Pinstripe')">Pinstripe</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Red_Blocks')">Red Blocks</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Sandstone')">Sandstone</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Science')">Science</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Space')">Space</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Sports')">Sports</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Stitches')">Stitches</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Straw_Mat')">Straw Mat</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('The_60s_USA')">The 60's USA</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('The_Golden_Era')">The Golden Era</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Tiles')">Tiles</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Travel')">Travel</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Triangles')">Triangles</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Underwater')">Underwater</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Waves')">Waves</div>
+                            </div>
+                            <div class="firstboot">
+                                <img class="bmp-icon noselect" src="/images/blog/icons/display-properties/bmp.webp" draggable="false">
+                                <div class="text noselect" id="wall-text" onclick="wallpaperChange('Windows_95')">Windows 95</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -348,7 +351,13 @@
             </div>
 
             <p id="display"><u>D</u>isplay:</p>
-            <div id="dropdown"></div>
+            <div id="dropdown">
+                <select class="noselect" id="wallSelect">
+                    <option>Center</option>
+                    <option>Tile</option>
+                    <option>Stretch</option>
+                </select>
+            </div>
 
             <div class="ok-button">
                 <p class="button-text">OK</p>
