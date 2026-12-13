@@ -178,7 +178,7 @@ body {
 
 .staticwindow {
     position: absolute;
-    display: block;
+    display: none;
 
     box-shadow: #000000 -1px -1px inset, #DFDFDF 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
 
@@ -860,32 +860,53 @@ body {
 
 .properties {
     display: flex;
-    flex-flow: row nowrap;
+    flex-flow: column nowrap;
 }
 
 #propcomp {
     position: inherit;
 
-    margin-left: 99px;
-    margin-top: -165px;
+    margin-top: 11px;
     
     width: 184px;
     height: 169px;
-    
-    background-color: yellow;
 }
 
 #selection-field {
     position: inherit;
     
-    margin-top: 200px;
-    margin-left: 13px;
-    margin-bottom: 13px;
+    margin-top: 16px;
 
     width: 357px;
     height: 145px;
 
     box-shadow: white -1px -1px inset, #808080 1px 1px inset, #808080 -2px -2px inset, white 2px 2px inset;
+}
+
+#wallpaper {
+    position: inherit;
+
+    font-family: "MS Sans Serif";
+    color: black;
+    font-size: 12px;
+
+    background-color: #C0C0C0;
+
+    margin-top: -5px;
+    margin-left: -282px;
+
+    width: 59px;
+}
+
+#select {
+    position: inherit;
+
+    font-family: "MS Sans Serif";
+    color: black;
+    font-size: 12px;
+
+    margin-top: 10px;
+    margin-left: -130px;
 }
 
 /*blog-content css*/

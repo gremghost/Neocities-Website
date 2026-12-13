@@ -245,6 +245,7 @@ function activeElem(elem) {
 // --WINDOW DRAGGABILITY (courtesy of w3schools as i did not write this code)--
 // Make the DIV element draggable:
 dragElement(document.getElementById("folwin"));
+dragElement(document.getElementById("propwin"));
 dragElement(document.getElementById("win1"));
 
 function dragElement(elmnt) {
