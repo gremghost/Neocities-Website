@@ -237,9 +237,9 @@ function wallpaperChange(wallpaperName) {
 
         switch (currentValue) {
             case "Center":
+                preview.style.backgroundSize = "25%"
                 preview.style.backgroundPosition = "center center";
-                preview.style.removeProperty('background-repeat');
-                preview.style.removeProperty('background-size')
+                preview.style.backgroundRepeat = "no-repeat";
 
                 center = true;
                 tile = false;
@@ -247,7 +247,7 @@ function wallpaperChange(wallpaperName) {
             break
             case "Tile":
                 preview.style.removeProperty('background-position')
-                preview.style.removeProperty('background-size')
+                preview.style.backgroundSize = "25%"
                 preview.style.backgroundRepeat = "repeat"
 
                 center = false;
@@ -257,7 +257,7 @@ function wallpaperChange(wallpaperName) {
             case "Stretch":
                 preview.style.removeProperty('background-position')
                 preview.style.backgroundSize = "100% 100%"
-                preview.style.backgroundRepeat = "none"
+                preview.style.backgroundRepeat = "no-repeat"
 
                 center = false;
                 tile = false;
@@ -270,10 +270,10 @@ function wallpaperChange(wallpaperName) {
     document.getElementsByClassName("ok-button")[0].addEventListener("click", () => {
         applyToDesktop = true;
         document.body.style.backgroundImage = newWallpaper;
-        
+
         if (center == true) {
             document.body.style.backgroundPosition = "center center";
-            document.body.style.removeProperty('background-repeat');
+            document.body.style.backgroundRepeat = "no-repeat";
             document.body.style.removeProperty('background-size')
             console.log("center = true");
         }
@@ -285,10 +285,10 @@ function wallpaperChange(wallpaperName) {
             console.log("tile = true");
         }
 
-        if (stretch = true) {
+        if (stretch == true) {
             document.body.style.removeProperty('background-position')
             document.body.style.backgroundSize = "100% 100%"
-            document.body.style.backgroundRepeat = "none"
+            document.body.style.backgroundRepeat = "no-repeat"
             console.log("stretch = true");
         }
 
@@ -297,6 +297,27 @@ function wallpaperChange(wallpaperName) {
 
     document.getElementsByClassName("apply-button")[0].addEventListener("click", () => {
         document.body.style.backgroundImage = newWallpaper;
+
+        if (center == true) {
+            document.body.style.backgroundPosition = "center center";
+            document.body.style.backgroundRepeat = "no-repeat";
+            document.body.style.removeProperty('background-size')
+            console.log("center = true");
+        }
+
+        if (tile == true) {
+            document.body.style.removeProperty('background-position')
+            document.body.style.removeProperty('background-size')
+            document.body.style.backgroundRepeat = "repeat"
+            console.log("tile = true");
+        }
+
+        if (stretch == true) {
+            document.body.style.removeProperty('background-position')
+            document.body.style.backgroundSize = "100% 100%"
+            document.body.style.backgroundRepeat = "no-repeat"
+            console.log("stretch = true");
+        }
     })  
 }
 
