@@ -200,23 +200,18 @@ html {
 }
 
 .marquee {
-    position: absolute;
-
-    --duration: 7s;
+    --duration: 25s;
     --gap: 2em;
 
-    width: 529px;
+    width: 400%;
     height: 57px;
 
     display: flex;
     flex-flow: row nowrap;
     align-items: start;
-    
-    top: 93px;
-    left: 186px;
-    bottom: 0px;
 
-    overflow: hidden;
+    background-image: url(/images/speaker.webp);
+    background-repeat: no-repeat;
 }
 
 .marquee-items {
@@ -226,7 +221,8 @@ html {
     margin-top: 4px;
 
     will-change: transform;
-    animation: scrolling var(--duration) linear infinite;
+    animation: scrolling var(--duration) linear;
+    animation-iteration-count: 1;
 
     flex-shrink: 0;
     justify-content: space-around;
